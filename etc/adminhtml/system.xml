@@ -1,0 +1,117 @@
+<?xml version="1.0" ?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <tab id="aoropeza" translate="label" sortOrder="500">
+            <label>Dev Oropeza</label>
+        </tab>
+        <section id="carriers" sortOrder="1000" showInWebsite="1" showInStore="1" showInDefault="1" translate="label">
+            <group id="detrack" sortOrder="10" showInWebsite="1" showInStore="1" showInDefault="1" translate="label">
+                <label>Detrack</label>
+                <field id="active" type="select" sortOrder="10" showInWebsite="1" showInStore="1" showInDefault="1" translate="label">
+                    <label>Enabled</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="name" type="text" sortOrder="20" showInWebsite="1" showInStore="1" showInDefault="1" translate="label">
+                    <label>Method Name</label>
+                </field>
+                <field id="price" type="text" sortOrder="30" showInWebsite="1" showInStore="1" showInDefault="1" translate="label">
+                    <label>Price</label>
+                    <validate>validate-number validate-zero-or-greater</validate>
+                </field>
+                <field id="sort_order" type="text" sortOrder="40" showInWebsite="1" showInStore="1" showInDefault="1" translate="label">
+                    <label>Sort Order</label>
+                </field>
+                <field id="title" type="text" sortOrder="50" showInWebsite="1" showInStore="1" showInDefault="1" translate="label">
+                    <label>Title</label>
+                </field>
+                <field id="sallowspecific" type="select" sortOrder="60" showInWebsite="1" showInStore="1" showInDefault="1" translate="label">
+                    <label>Ship to Applicable Countries</label>
+                    <frontend_class>shipping-applicable-country</frontend_class>
+                    <source_model>Magento\Shipping\Model\Config\Source\Allspecificcountries</source_model>
+                </field>
+                <field id="specificcountry" type="multiselect" sortOrder="70" showInWebsite="1" showInStore="1" showInDefault="1" translate="label">
+                    <label>Ship to Specific Countries</label>
+                    <can_be_empty>1</can_be_empty>
+                    <source_model>Magento\Directory\Model\Config\Source\Country</source_model>
+                </field>
+                <field id="specificerrmsg" type="textarea" sortOrder="80" showInWebsite="1" showInStore="1" showInDefault="1" translate="label">
+                    <label>Displayed Error Message</label>
+                </field>
+            </group>
+        </section>
+        <section id="detrack" sortOrder="110" showInWebsite="1" showInStore="1" showInDefault="1" translate="label">
+            <label>Detrack Settings</label>
+            <tab>aoropeza</tab>
+            <resource>Aoropeza_DetrackShippingManager::config_aoropeza_detrackshippingmanager</resource>
+            <group id="api" sortOrder="10" showInWebsite="1" showInStore="1" showInDefault="1" translate="label">
+                <label>API Credentials</label>
+                <field id="info" translate="label" sortOrder="1" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <frontend_model>Aoropeza\DetrackShippingManager\Block\Adminhtml\System\Config\Info</frontend_model>
+                </field>
+                <field id="key" type="text" sortOrder="10" showInWebsite="1" showInStore="1" showInDefault="1" translate="label">
+                    <label>API Key Secret</label>
+                    <comment>API Secret key for Detrack integration</comment>
+                </field>
+            </group>
+            <group id="api_url" sortOrder="11" showInWebsite="1" showInStore="1" showInDefault="1" translate="label">
+                <label>API URL's</label>
+                <field id="base" type="text" sortOrder="11" showInWebsite="1" showInStore="1" showInDefault="1" translate="label">
+                    <label>Url Base</label>
+                    <comment>Url Base Detrack</comment>
+                </field>
+                <field id="list" type="text" sortOrder="12" showInWebsite="1" showInStore="1" showInDefault="1" translate="label">
+                    <label>Url List Deliveries</label>
+                    <comment>List Deliveries</comment>
+                </field>
+                <field id="add" type="text" sortOrder="13" showInWebsite="1" showInStore="1" showInDefault="1" translate="label">
+                    <label>Url Add Deliveries</label>
+                    <comment>Add Deliveries</comment>
+                </field>
+                <field id="edit" type="text" sortOrder="14" showInWebsite="1" showInStore="1" showInDefault="1" translate="label">
+                    <label>Url Edit</label>
+                    <comment>Edit Delivery</comment>
+                </field>
+                <field id="delete" type="text" sortOrder="15" showInWebsite="1" showInStore="1" showInDefault="1" translate="label">
+                    <label>Url Delete Delivery</label>
+                    <comment>Delete Delivery</comment>
+                </field>
+                <field id="view" type="text" sortOrder="16" showInWebsite="1" showInStore="1" showInDefault="1" translate="label">
+                    <label>Url View Delivery</label>
+                    <comment>View Delivery</comment>
+                </field>
+                <field id="vehicles" type="text" sortOrder="17" showInWebsite="1" showInStore="1" showInDefault="1" translate="label">
+                    <label>Url Vehicles</label>
+                    <comment>View Vehicles</comment>
+                </field>
+            </group>
+            <group id="settings" sortOrder="12" showInWebsite="1" showInStore="1" showInDefault="1" translate="label">
+                <label>Settings Fields</label>
+                <field id="status" type="multiselect" sortOrder="1" showInWebsite="1" showInStore="1" showInDefault="1" translate="label">
+                    <label>Status Order to send</label>
+                    <comment/>
+                    <source_model>Aoropeza\DetrackShippingManager\Model\Config\Source\Status</source_model>
+                    <can_be_empty>1</can_be_empty>
+                </field>
+                <field id="run_num" translate="label" sortOrder="2" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Run No.</label>
+                    <frontend_model>Aoropeza\DetrackShippingManager\Block\Adminhtml\Form\Detrack\RunNumber</frontend_model>
+                    <backend_model>Magento\Config\Model\Config\Backend\Serialized\ArraySerialized</backend_model>
+                    <comment>The run number to which the job belongs to. Can be used to group up several related jobs to be assigned to a driver.</comment>
+                </field>
+                <field id="job_type" translate="label" sortOrder="3" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Job Type.</label>
+                    <frontend_model>Aoropeza\DetrackShippingManager\Block\Adminhtml\Form\Detrack\JobType</frontend_model>
+                    <backend_model>Magento\Config\Model\Config\Backend\Serialized\ArraySerialized</backend_model>
+                    <comment>Once a job has been tagged as a sticky job, this job will be moved up to the top of the Detrack Driver app job list.</comment>
+                </field>
+                <field id="box" translate="label" sortOrder="4" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Box Settings</label>
+                    <frontend_model>Aoropeza\DetrackShippingManager\Block\Adminhtml\Form\Detrack\Box</frontend_model>
+                    <backend_model>Magento\Config\Model\Config\Backend\Serialized\ArraySerialized</backend_model>
+                    <comment>Once a job has been tagged as a sticky job, this job will be moved up to the top of the Detrack Driver app job list.</comment>
+                </field>
+            </group>
+        </section>
+        
+    </system>
+</config>

@@ -1,0 +1,44 @@
+<?xml version="1.0" ?>
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Webapi:etc/webapi.xsd">
+    <route url="/V1/detrack/deliveries" method="GET">
+        <service class="Aoropeza\DetrackShippingManager\Api\DetrackManagementInterface" method="getAllDeliveries"/>
+        <resources>
+            <resource ref="Aoropeza_DetrackShippingManager::detrack_api"/>
+        </resources>
+    </route>
+
+    <route url="/V1/detrack/deliveries/view" method="POST">
+        <service class="Aoropeza\DetrackShippingManager\Api\DetrackManagementInterface" method="getDelivery"/>
+        <resources>
+            <resource ref="Aoropeza_DetrackShippingManager::detrack_api"/>
+        </resources>
+    </route>
+
+    <route url="/V1/detrack/deliveries/create" method="POST">
+        <service class="Aoropeza\DetrackShippingManager\Api\DetrackManagementInterface" method="createDelivery"/>
+        <resources>
+            <resource ref="Aoropeza_DetrackShippingManager::detrack_api"/>
+        </resources>
+    </route>
+
+    <route url="/V1/detrack/deliveries/update" method="POST">
+        <service class="Aoropeza\DetrackShippingManager\Api\DetrackManagementInterface" method="updateDelivery"/>
+        <resources>
+            <resource ref="Aoropeza_DetrackShippingManager::detrack_api"/>
+        </resources>
+    </route>
+
+    <route url="/V1/detrack/deliveries/delete" method="POST">
+        <service class="Aoropeza\DetrackShippingManager\Api\DetrackManagementInterface" method="deleteDelivery"/>
+        <resources>
+            <resource ref="Aoropeza_DetrackShippingManager::detrack_api"/>
+        </resources>
+    </route>
+
+    <route url="/V1/detrack/vehicles" method="GET">
+        <service class="Aoropeza\DetrackShippingManager\Api\DetrackManagementInterface" method="getVehicles"/>
+        <resources>
+            <resource ref="Aoropeza_DetrackShippingManager::detrack_api"/>
+        </resources>
+    </route>
+</routes>

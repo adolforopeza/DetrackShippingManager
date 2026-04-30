@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<form xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Ui:etc/ui_configuration.xsd">
+    <argument name="data" xsi:type="array">
+        <item name="js_config" xsi:type="array">
+            <item name="provider" xsi:type="string">sales_detrack_form_new.detrack_form_data_source</item>
+        </item>
+        <item name="label" xsi:type="string" translate="true">Delivery Information</item>
+        <item name="template" xsi:type="string">templates/form/collapsible</item>
+    </argument>
+    <settings>
+        <buttons>
+            <button name="save" class="Aoropeza\DetrackShippingManager\Block\Adminhtml\Detrack\SaveButton"/>
+            <button name="back" class="Aoropeza\DetrackShippingManager\Block\Adminhtml\Detrack\BackNewButton"/>
+        </buttons>
+        <namespace>sales_detrack_form_new</namespace>
+        <dataScope>data</dataScope>
+        <deps>
+            <dep>sales_detrack_form_new.detrack_form_data_source</dep>
+        </deps>
+    </settings>
+    <dataSource name="detrack_form_data_source">
+        <argument name="data" xsi:type="array">
+            <item name="js_config" xsi:type="array">
+                <item name="component" xsi:type="string">Magento_Ui/js/form/provider</item>
+            </item>
+        </argument>
+        <settings>
+            <submitUrl path="*/*/SaveNew"/>
+        </settings>
+        <dataProvider class="Aoropeza\DetrackShippingManager\Ui\DataProvider\NewDeliveryDataProvider" name="detrack_form_data_source">
+            <settings>
+                <requestFieldName>order</requestFieldName>
+                <primaryFieldName>order</primaryFieldName>
+            </settings>
+        </dataProvider>
+    </dataSource>
+    <fieldset name="delivery_details">
+        <settings>
+            <label translate="true">Delivery Status</label>
+            <collapsible>true</collapsible>
+            <opened>true</opened>
+        </settings>
+        <field name="tracking_status" formElement="input">
+            <settings>
+                <label translate="true">Tracking Status</label>
+                <dataType>text</dataType>
+                <disabled>true</disabled>
+            </settings>
+        </field>
+        <field name="status" formElement="input">
+            <settings>
+                <label translate="true">API Status</label>
+                <dataType>text</dataType>
+                <disabled>true</disabled>
+            </settings>
+        </field>
+        
+    </fieldset>
+
+    <fieldset name="customer_info">
+        <settings>
+            <label translate="true">Customer Information</label>
+            <collapsible>true</collapsible>
+            <opened>true</opened>
+        </settings>
+        <field name="addr_company" formElement="input">
+            <settings>
+                <label translate="true">Company Name</label>
+                <dataType>text</dataType>
+            </settings>
+        </field>
+        <field name="notify_email" formElement="input">
+            <settings>
+                <label translate="true">Emails For Notifications</label>
+                <dataType>text</dataType>
+            </settings>
+        </field>
+        <field name="name" formElement="input">
+            <settings>
+                <label translate="true">First Name</label>
+                <dataType>text</dataType>
+            </settings>
+        </field>
+        <field name="last_name" formElement="input">
+            <settings>
+                <label translate="true">Last Name</label>
+                <dataType>text</dataType>
+            </settings>
+        </field>
+        <field name="phone" formElement="input">
+            <settings>
+                <label translate="true">Customer's Phone No.</label>
+                <dataType>text</dataType>
+            </settings>
+        </field>
+        <field name="sender_phone" formElement="input">
+            <settings>
+                <label translate="true">Sender's Phone No.</label>
+                <dataType>text</dataType>
+            </settings>
+        </field>
+    </fieldset>
+
+    <fieldset name="address_info">
+        <settings>
+            <label translate="true">Delivery Information</label>
+            <collapsible>true</collapsible>
+            <opened>true</opened>
+        </settings>
+        <field name="do" formElement="input">
+            <settings>
+                <label translate="true">D.O. Number</label>
+                <dataType>text</dataType>
+                <disabled>true</disabled>
+            </settings>
+        </field>
+        <field name="order_no" formElement="input">
+            <settings>
+                <label translate="true">Order No.</label>
+                <dataType>text</dataType>
+                <disabled>true</disabled>
+            </settings>
+        </field>
+        <field name="tracking_no" formElement="input">
+            <settings>
+                <label translate="true">Tracking No.</label>
+                <dataType>text</dataType>
+                <disabled>true</disabled>
+            </settings>
+        </field>
+        <field name="date">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="dataType" xsi:type="string">string</item>
+                    <item name="label" xsi:type="string" translate="true">Delivery Date</item>
+                    <item name="formElement" xsi:type="string">date</item>
+                    <item name="source" xsi:type="string">page</item>
+                    <item name="sortOrder" xsi:type="number">21</item>
+                    <item name="dataScope" xsi:type="string">date</item>
+                    <item name="validation" xsi:type="array">
+                        <item name="required-entry" xsi:type="boolean">true</item>
+                    </item>
+                    <item name="options" xsi:type="array">
+                        <item name="dateFormat" xsi:type="string">yyyy-MM-dd</item>
+                        <item name="showsTime" xsi:type="boolean">false</item>
+                    </item>
+                    <item name="storeTimeZone" xsi:type="string">UTC</item>
+                </item>
+            </argument>
+        </field>
+        <field name="assign_to" formElement="select">
+            <settings>
+                <label translate="true">Vehicle</label>
+                <dataType>text</dataType>
+            </settings>
+            <formElements>
+                <select>
+                    <settings>
+                        <options class="Aoropeza\DetrackShippingManager\Model\Source\Vehicles"/>
+                        <caption translate="true">-- Please Select --</caption>
+                    </settings>
+                </select>
+            </formElements>
+        </field>
+        <field name="run_no" formElement="select">
+            <settings>
+                <label translate="true">Run No.</label>
+                <dataType>text</dataType>
+            </settings>
+            <formElements>
+                <select>
+                    <settings>
+                        <options class="Aoropeza\DetrackShippingManager\Model\Source\RunNumber"/>
+                        <caption translate="true">-- Please Select --</caption>
+                    </settings>
+                </select>
+            </formElements>
+        </field>
+        <field name="job_type" formElement="select">
+            <settings>
+                <label translate="true">Job Type</label>
+                <dataType>text</dataType>
+            </settings>
+            <formElements>
+                <select>
+                    <settings>
+                        <options class="Aoropeza\DetrackShippingManager\Model\Source\JobType"/>
+                        <caption translate="true">-- Please Select --</caption>
+                    </settings>
+                </select>
+            </formElements>
+        </field>
+        <field name="job_order" formElement="select">
+            <settings>
+                <label translate="true">Job Order</label>
+                <dataType>text</dataType>
+            </settings>
+            <formElements>
+                <select>
+                    <settings>
+                        <options class="Aoropeza\DetrackShippingManager\Model\Source\JobOrder"/>
+                        <caption translate="true">-- Please Select --</caption>
+                    </settings>
+                </select>
+            </formElements>
+        </field>
+        <field name="address" formElement="textarea">
+            <settings>
+                <label translate="true">Address</label>
+                <dataType>text</dataType>
+            </settings>
+        </field>
+        <field name="instructions">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="formElement" xsi:type="string">textarea</item>
+                    <item name="cols" xsi:type="number">15</item>
+                    <item name="rows" xsi:type="number">15</item>
+                    <item name="label" translate="true" xsi:type="string">Instructions</item>
+                    <item name="dataType" translate="true" xsi:type="string">text</item>
+                </item>
+            </argument>
+        </field>
+    </fieldset>
+</form>

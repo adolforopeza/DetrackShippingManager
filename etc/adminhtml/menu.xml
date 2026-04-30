@@ -1,0 +1,27 @@
+<?xml version="1.0" ?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add id="Aoropeza_DetrackShippingManager::detrackshippingmanager"
+             title="Detrack Shipments"
+             module="Aoropeza_DetrackShippingManager"
+             sortOrder="50"
+             resource="Aoropeza_DetrackShippingManager::detrack"
+             parent="Magento_Sales::sales"/>
+
+        <add id="Aoropeza_DetrackShippingManager::detrack_manager_orders"
+             title="Orders not shipped"
+             module="Aoropeza_DetrackShippingManager"
+             sortOrder="10"
+             resource="Aoropeza_DetrackShippingManager::detrack"
+             parent="Aoropeza_DetrackShippingManager::detrackshippingmanager"
+             action="sales/detrack/orders"/>
+        
+        <add id="Aoropeza_DetrackShippingManager::detrack_manager_all"
+             title="All Orders Deliveries"
+             module="Aoropeza_DetrackShippingManager"
+             sortOrder="11"
+             resource="Aoropeza_DetrackShippingManager::detrack"
+             parent="Aoropeza_DetrackShippingManager::detrackshippingmanager"
+             action="sales/detrack"/>
+    </menu>
+</config>

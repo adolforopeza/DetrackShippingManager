@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<listing xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Ui:etc/ui_configuration.xsd">
+    <argument name="data" xsi:type="array">
+        <item name="js_config" xsi:type="array">
+            <item name="provider" xsi:type="string">sales_detrack_listing_orders.sales_detrack_listing_orders_data_source</item>
+        </item>
+    </argument>
+    <settings>
+        <spinner>sales_detrack_listing_orders_columns</spinner>
+        <deps>
+            <dep>sales_detrack_listing_orders.sales_detrack_listing_orders_data_source</dep>
+        </deps>
+    </settings>
+
+    <dataSource name="sales_detrack_listing_orders_data_source" component="Magento_Ui/js/grid/provider">
+        <settings>
+            <storageConfig>
+                <param name="indexField" xsi:type="string">increment_id</param>
+            </storageConfig>
+            <updateUrl path="mui/index/render"/>
+        </settings>
+        <aclResource>Aoropeza_DetrackShippingManager::detrack</aclResource>
+        <dataProvider class="Aoropeza\DetrackShippingManager\Ui\DataProvider\OrderDetrackDataProvider" name="sales_detrack_listing_orders_data_source">
+            <settings>
+                <requestFieldName>increment_id</requestFieldName>
+                <primaryFieldName>increment_id</primaryFieldName>
+            </settings>
+        </dataProvider>
+    </dataSource>
+
+    <listingToolbar name="listing_top">
+        <settings>
+            <sticky>true</sticky>
+        </settings>
+        <!-- Filtro de texto rápido -->
+        <filterSearch name="fulltext">
+            <settings>
+                <chipsProvider>sales_detrack_listing_orders.sales_detrack_listing_orders.listing_top.listing_filters_chips</chipsProvider>
+                <storageConfig>
+                    <provider>sales_detrack_listing_orders.sales_detrack_listing_orders.listing_top.bookmarks</provider>
+                    <namespace>current.filters</namespace>
+                </storageConfig>
+            </settings>
+        </filterSearch>
+        <bookmark name="bookmarks"/>
+        <columnsControls name="columns_controls"/>
+        <filters name="listing_filters"/>
+        <paging name="listing_paging"/>
+    </listingToolbar>
+
+    <!-- Columnas del Grid -->
+    <columns name="sales_detrack_listing_orders_columns">
+        <settings>
+            <childDefaults>
+                <param name="draggable" xsi:type="boolean">false</param>
+                <param name="storageConfig" xsi:type="array">
+                    <item name="provider" xsi:type="string">sales_detrack_listing_orders.sales_detrack_listing_orders.listing_top.bookmarks</item>
+                    <item name="root" xsi:type="string">columns.${ $.index }</item>
+                    <item name="namespace" xsi:type="string">current.${ $.storageConfig.root}</item>
+                </param>
+            </childDefaults>
+        </settings>
+
+        <column name="increment_id">
+            <settings>
+                <filter>text</filter>
+                <label translate="true">Order #</label>
+                <sorting>asc</sorting>
+            </settings>
+        </column>
+        <column name="customer_name">
+            <settings>
+                <label translate="true">Customer</label>
+            </settings>
+        </column>
+        <column name="status" >
+            <settings>
+                <label translate="true">Status</label>
+            </settings>
+        </column>
+        <column name="delivery_date" >
+            <settings>
+                <label translate="true">Delivery Date</label>
+                <sorting>asc</sorting>
+            </settings>
+        </column>
+        <column name="addres" >
+            <settings>
+                <label translate="true">Shipping Address</label>
+                <sorting>asc</sorting>
+            </settings>
+        </column>
+
+        <actionsColumn name="actions" class="Aoropeza\DetrackShippingManager\Ui\Component\Listing\Column\OrderActions">
+            <settings>
+                <indexField>increment_id</indexField>
+            </settings>
+        </actionsColumn>
+    </columns>
+</listing>
